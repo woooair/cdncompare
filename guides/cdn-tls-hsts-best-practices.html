@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<title>TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout | CDNCompare</title>
+<meta name="description" content="HSTS tells browsers to always use HTTPS, but enabling it incorrectly can lock visitors out, so rollout should be staged.">
+<meta name="keywords" content="TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout, cdn guide, edge delivery">
+<link rel="canonical" href="https://cdncompare.com/guides/cdn-tls-hsts-best-practices.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CDNCompare">
+<meta property="og:title" content="TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout | CDNCompare">
+<meta property="og:description" content="HSTS tells browsers to always use HTTPS, but enabling it incorrectly can lock visitors out, so rollout should be staged.">
+<meta property="og:url" content="https://cdncompare.com/guides/cdn-tls-hsts-best-practices.html">
+<meta property="og:image" content="https://cdncompare.com/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout | CDNCompare">
+<meta name="twitter:description" content="HSTS tells browsers to always use HTTPS, but enabling it incorrectly can lock visitors out, so rollout should be staged.">
+<meta name="twitter:image" content="https://cdncompare.com/assets/img/og-default.png">
+<link rel="preload" href="/assets/css/style.css" as="style">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cdncompare.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://cdncompare.com/guides/index.html"},{"@type":"ListItem","position":3,"name":"TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout","item":"https://cdncompare.com/guides/cdn-tls-hsts-best-practices.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can HSTS lock me out?","acceptedAnswer":{"@type":"Answer","text":"If HTTP-only subdomains exist and includeSubDomains is set, yes, hence staged rollout."}},{"@type":"Question","name":"What max-age should I start with?","acceptedAnswer":{"@type":"Answer","text":"A short value for testing, then a long value such as a year once stable."}},{"@type":"Question","name":"Is browser preload reversible?","acceptedAnswer":{"@type":"Answer","text":"It can be removed but updates propagate slowly, so treat it as a long commitment."}},{"@type":"Question","name":"Should I disable TLS 1.2?","acceptedAnswer":{"@type":"Answer","text":"Only after confirming your real users no longer rely on it."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout | CDNCompare","description":"HSTS tells browsers to always use HTTPS, but enabling it incorrectly can lock visitors out, so rollout should be staged.","url":"https://cdncompare.com/guides/cdn-tls-hsts-best-practices.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://cdncompare.com/guides/cdn-tls-hsts-best-practices.html"},"image":["https://cdncompare.com/assets/img/og-default.png"],"datePublished":"2026-09-01","dateModified":"2026-12-08","inLanguage":"en","author":{"@type":"Organization","name":"CDNCompare","url":"https://cdncompare.com/legal/about.html"},"publisher":{"@type":"Organization","name":"CDNCompare","url":"https://cdncompare.com","logo":{"@type":"ImageObject","url":"https://cdncompare.com/assets/img/og-default.png"}}}</script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav-bar">
+    <a class="brand" href="/">CDN<span>Compare</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links"><li><a href="/compare/index.html">Compare</a></li><li><a href="/solutions/index.html">Solutions</a></li><li><a href="/tools/index.html">Tools</a></li><li><a href="/guides/index.html" class="active">Guides</a></li><li><a href="/reports/index.html">Reports</a></li><li><a href="/advertise/index.html">Advertise</a></li></ul>
+  </nav>
+</header>
+<section class="section"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/guides/index.html">Guides</a> &rsaquo; <span>TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout</span></nav><div class="toc"><h4>On this page</h4><ol><li><a href="#sec-2227">TLS version and cipher policy</a></li><li><a href="#sec-78279">What HSTS does</a></li><li><a href="#sec-90822">Staged rollout</a></li><li><a href="#sec-60265">Preload list considerations</a></li></ol></div><div class="article article-head"><h1>TLS and HSTS at the Edge: Versions, Ciphers and Safe Rollout</h1><p class="meta">Updated December 2026 · In-depth guide · Independent</p><p>HSTS tells browsers to always use HTTPS, but enabling it incorrectly can lock visitors out, so rollout should be staged.</p></div><div class="ad-slot ad-leaderboard" data-ad-slot="1313131313" data-ad-format="horizontal"></div><div class="article" id="sec-2227"><h2>TLS version and cipher policy</h2><p>Prefer TLS 1.3 with 1.2 fallback and remove weak ciphers; test the client mix before disabling older versions.</p><p>A modern policy reduces downgrade risk.</p></div><div class="article" id="sec-78279"><h2>What HSTS does</h2><p>The Strict-Transport-Security header forces browsers to use HTTPS for future visits and can include subdomains.</p><p>It prevents SSL-stripping attacks on repeat visits.</p></div><div class="ad-slot ad-inarticle" data-ad-slot="3535353535" data-ad-format="fluid"></div><div class="article" id="sec-90822"><h2>Staged rollout</h2><p>Start with a short max-age, confirm the site works fully over HTTPS, then increase duration and consider preload.</p><p>Applying includeSubDomains before every subdomain supports HTTPS can break them.</p></div><div class="article" id="sec-60265"><h2>Preload list considerations</h2><p>Preloading is effectively permanent and difficult to remove quickly, so use it only after validation.</p><p>Keep an HSTS testing path in your deployment checklist.</p></div><div class="ad-slot direct-ad direct-sample">
+  <div class="direct-title">Partner offer</div>
+  <div class="direct-sub">Reserved sponsored slot</div>
+  <a class="btn btn-ghost btn-sm" href="#" rel="nofollow noopener">Learn more</a>
+</div><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Can HSTS lock me out?</h3><p>If HTTP-only subdomains exist and includeSubDomains is set, yes, hence staged rollout.</p></div><div class="faq-item"><h3>What max-age should I start with?</h3><p>A short value for testing, then a long value such as a year once stable.</p></div><div class="faq-item"><h3>Is browser preload reversible?</h3><p>It can be removed but updates propagate slowly, so treat it as a long commitment.</p></div><div class="faq-item"><h3>Should I disable TLS 1.2?</h3><p>Only after confirming your real users no longer rely on it.</p></div></div><h2>Recommended providers</h2><div class="card-grid card-grid-4"><div class="affiliate-card">
+  <span class="badge">All-In-One</span>
+  <h3>Cloudflare</h3>
+  <ul><li>Unmatched free tier and easy onboarding for a first CDN</li><li>Security and CDN are bundled rather than sold separately</li><li>Very large global anycast footprint with HTTP/3</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.cloudflare.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Cloudflare</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Budget</span>
+  <h3>Bunny CDN</h3>
+  <ul><li>Transparent, low per-GB regional pricing with no lock-in</li><li>Simple zone and storage workflow friendly to small teams</li><li>Integrated image optimization and video streaming</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://bunny.net/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Bunny CDN</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Programmable</span>
+  <h3>Fastly</h3>
+  <ul><li>Real-time purge and near-instant configuration propagation</li><li>Cloud-neutral, programmable edge with VCL and WebAssembly</li><li>Strong fit for dynamic and personalized content</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.fastly.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Fastly</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Lean</span>
+  <h3>KeyCDN</h3>
+  <ul><li>Simple, transparent metered pricing with no long commitment</li><li>Clean API that is easy to automate</li><li>Lightweight image processing and modern protocols</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.keycdn.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit KeyCDN</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div></div><div class="ad-slot ad-rectangle" data-ad-slot="2424242424" data-ad-format="rectangle"></div></div></section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Compare</h4><ul>
+        <li><a href="/compare/index.html">All comparisons</a></li>
+        <li><a href="/compare/best-cdn-2026.html">Best CDN 2026</a></li>
+        <li><a href="/compare/cloudflare-vs-bunny.html">Cloudflare vs Bunny</a></li>
+        <li><a href="/compare/cloudflare-vs-fastly.html">Cloudflare vs Fastly</a></li>
+        <li><a href="/compare/pricing-comparison.html">Pricing comparison</a></li></ul></div>
+      <div><h4>Use cases</h4><ul>
+        <li><a href="/solutions/index.html">All solutions</a></li>
+        <li><a href="/solutions/static-blog-docs-cdn.html">Static sites &amp; docs</a></li>
+        <li><a href="/solutions/ecommerce-cdn.html">Ecommerce</a></li>
+        <li><a href="/solutions/media-video-cdn.html">Video &amp; media</a></li>
+        <li><a href="/solutions/saas-api-cdn.html">SaaS &amp; APIs</a></li></ul></div>
+      <div><h4>Tools &amp; Guides</h4><ul>
+        <li><a href="/tools/index.html">All tools</a></li>
+        <li><a href="/guides/index.html">All guides</a></li>
+        <li><a href="/tools/cdn-check.html">CDN checker</a></li>
+        <li><a href="/guides/what-is-cdn.html">What is a CDN</a></li>
+        <li><a href="/guides/how-cdn-works.html">How a CDN works</a></li></ul></div>
+      <div><h4>Reports</h4><ul>
+        <li><a href="/reports/index.html">Report center</a></li>
+        <li><a href="/reports/cdn-buying-report-2026.html">2026 Buying Report</a></li>
+        <li><a href="/reports/cdn-security-checklist-report.html">Security Checklist</a></li>
+        <li><a href="/reports/cdn-migration-playbook.html">Migration Playbook</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/legal/about.html">About</a></li>
+        <li><a href="/legal/contact.html">Contact</a></li>
+        <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/legal/affiliate-disclosure.html">Affiliate Disclosure</a></li>
+        <li><a href="/advertise/payment-qr.html">Billing &amp; payment</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span data-year>2026</span> CDNCompare.com. All rights reserved. Independent reviews; some links may be affiliate links. See our <a href="/legal/affiliate-disclosure.html">affiliate disclosure</a> and <a href="/legal/disclaimer.html">disclaimer</a>.
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/tools.js"></script>
+<script src="/assets/js/new_tools.js"></script>
+</body>
+</html>

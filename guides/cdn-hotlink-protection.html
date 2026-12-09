@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<title>Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft | CDNCompare</title>
+<meta name="description" content="Hotlinking lets other sites embed your images and video while your bandwidth serves their visitors.">
+<meta name="keywords" content="Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft, cdn guide, edge delivery">
+<link rel="canonical" href="https://cdncompare.com/guides/cdn-hotlink-protection.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CDNCompare">
+<meta property="og:title" content="Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft | CDNCompare">
+<meta property="og:description" content="Hotlinking lets other sites embed your images and video while your bandwidth serves their visitors.">
+<meta property="og:url" content="https://cdncompare.com/guides/cdn-hotlink-protection.html">
+<meta property="og:image" content="https://cdncompare.com/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft | CDNCompare">
+<meta name="twitter:description" content="Hotlinking lets other sites embed your images and video while your bandwidth serves their visitors.">
+<meta name="twitter:image" content="https://cdncompare.com/assets/img/og-default.png">
+<link rel="preload" href="/assets/css/style.css" as="style">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cdncompare.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://cdncompare.com/guides/index.html"},{"@type":"ListItem","position":3,"name":"Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft","item":"https://cdncompare.com/guides/cdn-hotlink-protection.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will blocking referrers break my site?","acceptedAnswer":{"@type":"Answer","text":"Only if allowlists are misconfigured; test your own domains first."}},{"@type":"Question","name":"Why is some Referer data missing?","acceptedAnswer":{"@type":"Answer","text":"Privacy settings and proxies can suppress it, so design fallback behavior."}},{"@type":"Question","name":"Is hotlink protection enough for paid content?","acceptedAnswer":{"@type":"Answer","text":"No, use signed URLs and authentication for premium assets."}},{"@type":"Question","name":"Can I allow specific partners?","acceptedAnswer":{"@type":"Answer","text":"Yes, add their domains to the allowlist."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft | CDNCompare","description":"Hotlinking lets other sites embed your images and video while your bandwidth serves their visitors.","url":"https://cdncompare.com/guides/cdn-hotlink-protection.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://cdncompare.com/guides/cdn-hotlink-protection.html"},"image":["https://cdncompare.com/assets/img/og-default.png"],"datePublished":"2026-09-01","dateModified":"2026-12-08","inLanguage":"en","author":{"@type":"Organization","name":"CDNCompare","url":"https://cdncompare.com/legal/about.html"},"publisher":{"@type":"Organization","name":"CDNCompare","url":"https://cdncompare.com","logo":{"@type":"ImageObject","url":"https://cdncompare.com/assets/img/og-default.png"}}}</script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav-bar">
+    <a class="brand" href="/">CDN<span>Compare</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links"><li><a href="/compare/index.html">Compare</a></li><li><a href="/solutions/index.html">Solutions</a></li><li><a href="/tools/index.html">Tools</a></li><li><a href="/guides/index.html" class="active">Guides</a></li><li><a href="/reports/index.html">Reports</a></li><li><a href="/advertise/index.html">Advertise</a></li></ul>
+  </nav>
+</header>
+<section class="section"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/guides/index.html">Guides</a> &rsaquo; <span>Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft</span></nav><div class="toc"><h4>On this page</h4><ol><li><a href="#sec-30917">How hotlinking works</a></li><li><a href="#sec-87346">Referrer-based protection</a></li><li><a href="#sec-33243">Limitations</a></li><li><a href="#sec-37299">Alternative strategies</a></li></ol></div><div class="article article-head"><h1>Hotlink Protection and Referrer Guarding: Stopping Embedded Media Theft</h1><p class="meta">Updated December 2026 · In-depth guide · Independent</p><p>Hotlinking lets other sites embed your images and video while your bandwidth serves their visitors.</p></div><div class="ad-slot ad-leaderboard" data-ad-slot="1313131313" data-ad-format="horizontal"></div><div class="article" id="sec-30917"><h2>How hotlinking works</h2><p>A foreign page references your media URL directly, so every view on their site consumes your delivery budget.</p><p>This can inflate costs without bringing you traffic.</p></div><div class="article" id="sec-87346"><h2>Referrer-based protection</h2><p>The edge checks the Referer header and rejects requests from unapproved sites.</p><p>Allowlist your own domains and partners to avoid breaking legitimate embeds.</p></div><div class="ad-slot ad-inarticle" data-ad-slot="3535353535" data-ad-format="fluid"></div><div class="article" id="sec-33243"><h2>Limitations</h2><p>Referer can be absent or spoofed, so treat this as one layer rather than absolute protection.</p><p>Signed URLs give stronger access control for premium media.</p></div><div class="article" id="sec-37299"><h2>Alternative strategies</h2><p>Use cookie or token checks, watermarking or serve a placeholder image to hotlinkers.</p><p>Monitor referrer patterns to identify abuse.</p></div><div class="ad-slot direct-ad direct-sample">
+  <div class="direct-title">Partner offer</div>
+  <div class="direct-sub">Reserved sponsored slot</div>
+  <a class="btn btn-ghost btn-sm" href="#" rel="nofollow noopener">Learn more</a>
+</div><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><h3>Will blocking referrers break my site?</h3><p>Only if allowlists are misconfigured; test your own domains first.</p></div><div class="faq-item"><h3>Why is some Referer data missing?</h3><p>Privacy settings and proxies can suppress it, so design fallback behavior.</p></div><div class="faq-item"><h3>Is hotlink protection enough for paid content?</h3><p>No, use signed URLs and authentication for premium assets.</p></div><div class="faq-item"><h3>Can I allow specific partners?</h3><p>Yes, add their domains to the allowlist.</p></div></div><h2>Recommended providers</h2><div class="card-grid card-grid-4"><div class="affiliate-card">
+  <span class="badge">All-In-One</span>
+  <h3>Cloudflare</h3>
+  <ul><li>Unmatched free tier and easy onboarding for a first CDN</li><li>Security and CDN are bundled rather than sold separately</li><li>Very large global anycast footprint with HTTP/3</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.cloudflare.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Cloudflare</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Budget</span>
+  <h3>Bunny CDN</h3>
+  <ul><li>Transparent, low per-GB regional pricing with no lock-in</li><li>Simple zone and storage workflow friendly to small teams</li><li>Integrated image optimization and video streaming</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://bunny.net/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Bunny CDN</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Programmable</span>
+  <h3>Fastly</h3>
+  <ul><li>Real-time purge and near-instant configuration propagation</li><li>Cloud-neutral, programmable edge with VCL and WebAssembly</li><li>Strong fit for dynamic and personalized content</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.fastly.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Fastly</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Lean</span>
+  <h3>KeyCDN</h3>
+  <ul><li>Simple, transparent metered pricing with no long commitment</li><li>Clean API that is easy to automate</li><li>Lightweight image processing and modern protocols</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.keycdn.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit KeyCDN</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div></div><div class="ad-slot ad-rectangle" data-ad-slot="2424242424" data-ad-format="rectangle"></div></div></section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Compare</h4><ul>
+        <li><a href="/compare/index.html">All comparisons</a></li>
+        <li><a href="/compare/best-cdn-2026.html">Best CDN 2026</a></li>
+        <li><a href="/compare/cloudflare-vs-bunny.html">Cloudflare vs Bunny</a></li>
+        <li><a href="/compare/cloudflare-vs-fastly.html">Cloudflare vs Fastly</a></li>
+        <li><a href="/compare/pricing-comparison.html">Pricing comparison</a></li></ul></div>
+      <div><h4>Use cases</h4><ul>
+        <li><a href="/solutions/index.html">All solutions</a></li>
+        <li><a href="/solutions/static-blog-docs-cdn.html">Static sites &amp; docs</a></li>
+        <li><a href="/solutions/ecommerce-cdn.html">Ecommerce</a></li>
+        <li><a href="/solutions/media-video-cdn.html">Video &amp; media</a></li>
+        <li><a href="/solutions/saas-api-cdn.html">SaaS &amp; APIs</a></li></ul></div>
+      <div><h4>Tools &amp; Guides</h4><ul>
+        <li><a href="/tools/index.html">All tools</a></li>
+        <li><a href="/guides/index.html">All guides</a></li>
+        <li><a href="/tools/cdn-check.html">CDN checker</a></li>
+        <li><a href="/guides/what-is-cdn.html">What is a CDN</a></li>
+        <li><a href="/guides/how-cdn-works.html">How a CDN works</a></li></ul></div>
+      <div><h4>Reports</h4><ul>
+        <li><a href="/reports/index.html">Report center</a></li>
+        <li><a href="/reports/cdn-buying-report-2026.html">2026 Buying Report</a></li>
+        <li><a href="/reports/cdn-security-checklist-report.html">Security Checklist</a></li>
+        <li><a href="/reports/cdn-migration-playbook.html">Migration Playbook</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/legal/about.html">About</a></li>
+        <li><a href="/legal/contact.html">Contact</a></li>
+        <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/legal/affiliate-disclosure.html">Affiliate Disclosure</a></li>
+        <li><a href="/advertise/payment-qr.html">Billing &amp; payment</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span data-year>2026</span> CDNCompare.com. All rights reserved. Independent reviews; some links may be affiliate links. See our <a href="/legal/affiliate-disclosure.html">affiliate disclosure</a> and <a href="/legal/disclaimer.html">disclaimer</a>.
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/tools.js"></script>
+<script src="/assets/js/new_tools.js"></script>
+</body>
+</html>
