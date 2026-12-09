@@ -1,0 +1,9 @@
+# Cloudflare Pages redirect rules
+# 1) Canonical host: www -> apex (HTTPS is enforced automatically by Pages)
+https://www.cdncompare.com/*  https://cdncompare.com/:splat  301
+http://www.cdncompare.com/*   https://cdncompare.com/:splat  301
+http://cdncompare.com/*       https://cdncompare.com/:splat  301
+
+# Affiliate and report checkout links are written directly on their pages
+# (direct outbound URLs with rel="sponsored nofollow noopener" where applicable).
+# No /go/ or /buy/ short-path redirects are maintained here.

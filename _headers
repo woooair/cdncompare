@@ -1,0 +1,38 @@
+# ============================================================
+# CDNCompare v19 — Cloudflare Pages headers
+# Security baseline + a permissive-enough CSP for AdSense,
+# Crisp, Web3Forms and Formspree.
+# ============================================================
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-XSS-Protection: 0
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://client.crisp.chat; style-src 'self' 'unsafe-inline' https://client.crisp.chat https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://client.crisp.chat https://fonts.gstatic.com; connect-src 'self' https: wss:; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://client.crisp.chat https://game.crisp.chat; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://api.web3forms.com https://formspree.io mailto:; upgrade-insecure-requests
+
+# Long-lived immutable caching for fingerprinted/static assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS and JS: cached but revalidated so updates propagate
+/assets/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/js/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Images and fonts: long cache with revalidation fallback
+/assets/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# HTML and config files: always revalidate to pick up changes
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/ads.txt
+  Cache-Control: public, max-age=86400
+/robots.txt
+  Cache-Control: public, max-age=86400
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
