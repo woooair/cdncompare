@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<title>Security Header Scanner — Score HSTS, CSP, X-Frame &amp; Hardening Headers</title>
+<meta name="description" content="Paste HTTP response headers to score six common security hardening headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and see what to add.">
+<meta name="keywords" content="Security Header Scanner, cdn tool, edge calculator">
+<link rel="canonical" href="https://cdncompare.com/tools/security-header-scanner.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CDNCompare">
+<meta property="og:title" content="Security Header Scanner — Score HSTS, CSP, X-Frame &amp; Hardening Headers">
+<meta property="og:description" content="Paste HTTP response headers to score six common security hardening headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and see what to add.">
+<meta property="og:url" content="https://cdncompare.com/tools/security-header-scanner.html">
+<meta property="og:image" content="https://cdncompare.com/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security Header Scanner — Score HSTS, CSP, X-Frame &amp; Hardening Headers">
+<meta name="twitter:description" content="Paste HTTP response headers to score six common security hardening headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and see what to add.">
+<meta name="twitter:image" content="https://cdncompare.com/assets/img/og-default.png">
+<link rel="preload" href="/assets/css/style.css" as="style">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cdncompare.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://cdncompare.com/tools/index.html"},{"@type":"ListItem","position":3,"name":"Security Header Scanner","item":"https://cdncompare.com/tools/security-header-scanner.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Security Header Scanner — Score HSTS, CSP, X-Frame & Hardening Headers","description":"Paste HTTP response headers to score six common security hardening headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and see what to add.","url":"https://cdncompare.com/tools/security-header-scanner.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://cdncompare.com/tools/security-header-scanner.html"},"image":["https://cdncompare.com/assets/img/og-default.png"],"datePublished":"2026-09-01","dateModified":"2026-12-08","inLanguage":"en","author":{"@type":"Organization","name":"CDNCompare","url":"https://cdncompare.com/legal/about.html"},"publisher":{"@type":"Organization","name":"CDNCompare","url":"https://cdncompare.com","logo":{"@type":"ImageObject","url":"https://cdncompare.com/assets/img/og-default.png"}}}</script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav-bar">
+    <a class="brand" href="/">CDN<span>Compare</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links"><li><a href="/compare/index.html">Compare</a></li><li><a href="/solutions/index.html">Solutions</a></li><li><a href="/tools/index.html" class="active">Tools</a></li><li><a href="/guides/index.html">Guides</a></li><li><a href="/reports/index.html">Reports</a></li><li><a href="/advertise/index.html">Advertise</a></li></ul>
+  </nav>
+</header>
+<section class="section"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools/index.html">Tools</a> &rsaquo; <span>Security Header Scanner</span></nav><div class="tool-panel"><h1 class="section-title">Security Header Scanner<span class="tool-badge">Runs in your browser</span></h1><p class="section-sub">Paste HTTP response headers to score six common security hardening headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) and see what to add.</p><div data-tool="security-header-score">
+          <div class="tool-field">
+            <label for="sh-headers">Response headers (one <code>Name: value</code> per line)</label>
+            <textarea id="sh-headers" data-in="headers" placeholder="strict-transport-security: max-age=31536000; includeSubDomains&#10;x-content-type-options: nosniff&#10;x-frame-options: SAMEORIGIN&#10;referrer-policy: strict-origin-when-cross-origin"></textarea>
+          </div>
+          <div class="tool-actions"><button type="button" class="btn btn-primary" data-action="score-headers">Scan headers</button></div>
+          <div data-out="security-report" class="tool-result"></div>
+        </div></div><div class="ad-slot ad-leaderboard" data-ad-slot="1313131313" data-ad-format="horizontal"></div><div class="article"><h2>What this tool solves</h2><p>Security headers are easy to forget but are a first line of browser-side protection.</p><h2>How to use it</h2><ol><li>Paste the response headers from a page.</li><li>Run the scan to score each recommended header.</li><li>Review the gaps and suggested fixes.</li></ol><h2>How to read the results</h2><ul><li>HSTS, CSP, frame options, content-type options and referrer policy each contribute to the score.</li><li>A high score reduces common browser attack surfaces.</li><li>Use the list as a prioritized remediation plan.</li></ul><h2>Things to watch</h2><ul><li>It scores header presence and policy quality, not server vulnerabilities.</li><li>A strict CSP must be tested to avoid blocking legitimate scripts.</li><li>The scan reflects only the pasted response.</li></ul></div><h2 class="rel-title">Compare providers relevant to this tool</h2><div class="card-grid card-grid-4"><div class="affiliate-card">
+  <span class="badge">All-In-One</span>
+  <h3>Cloudflare</h3>
+  <ul><li>Unmatched free tier and easy onboarding for a first CDN</li><li>Security and CDN are bundled rather than sold separately</li><li>Very large global anycast footprint with HTTP/3</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.cloudflare.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Cloudflare</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Programmable</span>
+  <h3>Fastly</h3>
+  <ul><li>Real-time purge and near-instant configuration propagation</li><li>Cloud-neutral, programmable edge with VCL and WebAssembly</li><li>Strong fit for dynamic and personalized content</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.fastly.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Fastly</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Incumbent</span>
+  <h3>Akamai</h3>
+  <ul><li>One of the largest global networks with deep market reach</li><li>Very mature WAF, bot and DDoS security portfolio</li><li>Proven at the largest media and enterprise scale</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.akamai.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit Akamai</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div><div class="affiliate-card">
+  <span class="badge">Independent</span>
+  <h3>CDN77</h3>
+  <ul><li>Transparent flat per-GB pricing across regions</li><li>WAF and DDoS included without steep add-on fees</li><li>Engineering-led support and open-source involvement</li></ul>
+  <div class="affiliate-actions"><a class="btn btn-affiliate" href="https://www.cdn77.com/?ref=cdncompare" rel="sponsored nofollow noopener" target="_blank">Visit CDN77</a></div>
+  <div class="affiliate-note">Affiliate link. We may earn a commission at no extra cost to you.</div>
+</div></div><div class="ad-slot ad-inarticle" data-ad-slot="3535353535" data-ad-format="fluid"></div><div class="related-grid"><div><h2>Related tools</h2><ul><li><a href="/tools/bot-traffic-estimator.html">Bot Traffic Estimator</a></li><li><a href="/tools/cert-expiry-checker.html">TLS Certificate Expiry Checker</a></li><li><a href="/tools/cors-header-generator.html">CORS Header Generator</a></li><li><a href="/tools/security-hardening-score.html">CDN Security Hardening Score</a></li><li><a href="/tools/tls-config-builder.html">TLS &amp;amp; HSTS Config Builder</a></li></ul></div><div><h2>Related guides</h2><ul><li><a href="/guides/cdn-security.html">CDN Security: WAF, DDoS, Bot Management &amp;amp; Edge Protection</a></li><li><a href="/guides/cdn-rate-limiting-bots.html">Rate Limiting &amp;amp; Bot Traffic at the Edge</a></li><li><a href="/guides/cdn-signed-urls.html">CDN Signed URLs &amp;amp; Signed Cookies</a></li><li><a href="/guides/cdn-tls-hsts-best-practices.html">TLS and HSTS at the Edge: Versions, Ciphers and a Safe Rollout</a></li></ul></div></div></div></section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Compare</h4><ul>
+        <li><a href="/compare/index.html">All comparisons</a></li>
+        <li><a href="/compare/best-cdn-2026.html">Best CDN 2026</a></li>
+        <li><a href="/compare/cloudflare-vs-bunny.html">Cloudflare vs Bunny</a></li>
+        <li><a href="/compare/cloudflare-vs-fastly.html">Cloudflare vs Fastly</a></li>
+        <li><a href="/compare/pricing-comparison.html">Pricing comparison</a></li></ul></div>
+      <div><h4>Use cases</h4><ul>
+        <li><a href="/solutions/index.html">All solutions</a></li>
+        <li><a href="/solutions/static-blog-docs-cdn.html">Static sites &amp; docs</a></li>
+        <li><a href="/solutions/ecommerce-cdn.html">Ecommerce</a></li>
+        <li><a href="/solutions/media-video-cdn.html">Video &amp; media</a></li>
+        <li><a href="/solutions/saas-api-cdn.html">SaaS &amp; APIs</a></li></ul></div>
+      <div><h4>Tools &amp; Guides</h4><ul>
+        <li><a href="/tools/index.html">All tools</a></li>
+        <li><a href="/guides/index.html">All guides</a></li>
+        <li><a href="/tools/cdn-check.html">CDN checker</a></li>
+        <li><a href="/guides/what-is-cdn.html">What is a CDN</a></li>
+        <li><a href="/guides/how-cdn-works.html">How a CDN works</a></li></ul></div>
+      <div><h4>Reports</h4><ul>
+        <li><a href="/reports/index.html">Report center</a></li>
+        <li><a href="/reports/cdn-buying-report-2026.html">2026 Buying Report</a></li>
+        <li><a href="/reports/cdn-security-checklist-report.html">Security Checklist</a></li>
+        <li><a href="/reports/cdn-migration-playbook.html">Migration Playbook</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/legal/about.html">About</a></li>
+        <li><a href="/legal/contact.html">Contact</a></li>
+        <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/legal/affiliate-disclosure.html">Affiliate Disclosure</a></li>
+        <li><a href="/advertise/payment-qr.html">Billing &amp; payment</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span data-year>2026</span> CDNCompare.com. All rights reserved. Independent reviews; some links may be affiliate links. See our <a href="/legal/affiliate-disclosure.html">affiliate disclosure</a> and <a href="/legal/disclaimer.html">disclaimer</a>.
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/tools.js"></script>
+<script src="/assets/js/new_tools.js"></script>
+</body>
+</html>
